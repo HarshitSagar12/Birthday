@@ -2,3 +2,26 @@
 .button-coral.is-pending{opacity:.78;cursor:default}
 
 :root{--sans:Manrope,Arial,sans-serif;--serif:'Barlow Condensed','Arial Narrow',sans-serif;--mono:Manrope,Arial,sans-serif}h1,h2,.pool-copy h2,.section-intro h2,.music-copy h2,.rsvp-lead h2{font-family:var(--serif);font-weight:700;letter-spacing:-.025em}h1 em,h2 em{font-style:normal;font-weight:700;color:#ffa48a}.section-intro em{color:#92503c}
+
+/* Keep each photo and its caption inside the assigned gallery track. */
+.villa-gallery > figure { min-height: 0; height: 100%; }
+.villa-photo img { position: absolute; inset: 0; }
+.villa-photo figcaption { max-width: calc(100% - 34px); }
+.rsvp-section { padding-block: clamp(40px, 6vw, 80px); gap: clamp(24px, 5vw, 72px); }
+.date-large { margin-top: 12px; }
+.month { margin-top: 12px; }
+.time { margin-bottom: 18px; }
+.rsvp-lead h2 { margin-bottom: 10px; }
+.rsvp-lead h2 br { display: none; }
+.rsvp-lead h2 em::before { content: ' '; }
+@media (max-width: 850px) {
+  .rsvp-lead { max-width: none; }
+  .rsvp-lead .eyebrow { margin-bottom: 12px; }
+  .date-large { font-size: clamp(76px, 14vw, 110px); }
+  .rsvp-note { margin-bottom: 8px; }
+  #rsvp-panel > p { margin: 0 0 10px; }
+}
+@media (max-width: 560px) {
+  .villa-gallery { grid-template-rows: 235px minmax(180px,auto); }
+  .villa-photo figcaption { max-width: calc(100% - 18px); }
+}
