@@ -8,7 +8,7 @@ function setup() {
 }
 function submitRsvp(form) {
   const name = String(form.guest || '').trim().slice(0,100);
-  if (!name || !['Yes','No','Maybe'].includes(form.attending)) throw Error('Enter your name and attendance.');
+  if (!name || !['Yes','Yes please','Haa zarur'].includes(form.attending)) throw Error('Enter your name and attendance.');
   const id = form.document;
   const folder = DriveApp.getFolderById(PropertiesService.getScriptProperties().getProperty('FOLDER'));
   const ref = Utilities.getUuid();
