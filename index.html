@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="topbar"><a class="wordmark" href="#top">HS<span> / </span>26</a><span class="topnote">12 DECEMBER · KOZHIKODE</span><a href="#music" style="color:var(--paper);font-weight:600;font-size:14px;text-underline-offset:4px">Bring a song</a></header>
+    <header class="topbar"><a class="wordmark" href="#top">HS<span> / </span>26</a><span class="topnote">12 DECEMBER · KOZHIKODE</span><a href="#music" class="button button-coral" style="min-height:36px;margin:0;padding:0 14px;gap:8px;border-radius:20px"><span aria-hidden="true">♫</span> Bring a song</a></header>
     <main>
       <section class="hero scene" id="top" aria-labelledby="hero-title">
         <img class="hero-photo venue-image" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1830475729667430520/original/c18ac3d7-1368-48b7-9254-d9c1ae1f7af2.jpeg?im_w=960" alt="Zeds Square Mansion and its pool at night" fetchpriority="high" />
@@ -32,7 +32,7 @@
       <section class="villa-section scene" id="villa">
         <div class="section-intro reveal"><p class="eyebrow">THE PLACE</p><h2>A little escape<br />from <em>Kampus</em></h2><p>We have the food, the booze and the place, all we need is you.</p></div>
         <div class="villa-gallery">
-          <figure class="villa-photo villa-photo-tall reveal"><img class="venue-image" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1830475729667430520/original/8b1b7d0b-697f-4e85-a853-da265aea50e5.jpeg?im_w=720" alt="Daytime exterior of the hilltop villa" loading="lazy" /><figcaption>THE HOUSE ON THE HILL</figcaption></figure>
+          <figure class="villa-photo villa-photo-tall reveal"><img class="venue-image" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1830475729667430520/original/7d3eadf9-3231-4e4c-8c63-c1b34043f4d8.jpeg?im_w=720" alt="The villa and pool from the garden" loading="lazy" /><figcaption>BY THE POOL</figcaption></figure>
           <figure class="villa-photo villa-photo-wide reveal"><img class="venue-image" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1830475729667430520/original/50f0525e-58d7-4003-aa46-85e8870db419.jpeg?im_w=720" alt="Sunlit living room inside the villa" loading="lazy" /><figcaption>ROOM TO MAKE OURSELVES AT HOME</figcaption></figure>
           <figure class="villa-photo villa-photo-wide reveal"><img class="venue-image" src="https://a0.muscache.com/im/pictures/hosting/Hosting-1830475729667430520/original/e23e8f72-732e-4fb4-853c-3baffda36098.jpeg?im_w=720" alt="Evening view of the mansion exterior" loading="lazy" /><figcaption>CALICUT, AFTER DARK</figcaption></figure>
         </div>
@@ -40,12 +40,12 @@
 
       <section class="rsvp-section scene" id="rsvp">
         <div class="rsvp-lead reveal"><p class="eyebrow">SAVE THE DATE</p><p class="date-large">12<span>TH</span></p><p class="month">DECEMBER</p><p class="time">8:30 P.M. <span>·</span> KOZHIKODE</p><h2>Save me<br />a <em>spot.</em></h2><p class="rsvp-note">Let me know if you can make it.</p><a class="venue-link" href="https://www.airbnb.co.in/rooms/1830475729667430520" target="_blank" rel="noreferrer">More about the venue</a></div>
-        <div id="rsvp-panel"><p>RSVPs open soon.</p><fieldset disabled class="rsvp-form" style="border:0;padding:0"><legend>Your RSVP</legend><label class="form-row">Your name<input autocomplete="name"></label><label class="form-row">Can you make it?<select><option>Choose one</option><option>Yes</option><option>No</option><option>Maybe</option></select></label><label class="form-row">Special requests<textarea rows="3"></textarea></label><label>Venue ID (optional PDF)<input type="file" accept="application/pdf"></label><button class="button button-light" disabled>Send RSVP</button></fieldset></div>
+        <div id="rsvp-panel"><p>RSVPs open soon.</p><fieldset disabled class="rsvp-form" style="border:0;padding:0"><legend>Your RSVP</legend><label class="form-row">Your name<input autocomplete="name"></label><label class="form-row">Can you make it?<select><option>Choose one</option><option>Yes</option><option>Yes please</option><option>Haa zarur</option></select></label><label class="form-row">Special requests<textarea rows="3"></textarea></label><label>Venue ID (PDF)<input type="file" accept="application/pdf"></label><button class="button button-light" disabled>Send RSVP</button></fieldset></div>
       </section>
 
       <section class="music-section scene" id="music">
         <div class="music-art reveal" aria-hidden="true"><div class="vinyl"><span>HS<br />B-DAY<br />MIX</span></div><span class="music-note">♪</span></div>
-        <div class="music-copy reveal"><p class="eyebrow">ONE LAST THING</p><h2>Bring a song<br />for the <em>ride.</em></h2><p>Add a track to the shared playlist, or tell me what should be on it.</p><a class="button button-coral" id="playlistLink" href="#songSuggestion">The playlist is coming</a><label for="songSuggestion" class="field-label">SONG SUGGESTION</label><input id="songSuggestion" form="rsvpForm" name="songSuggestion" type="text" placeholder="Artist — song title" /></div>
+        <div class="music-copy reveal"><p class="eyebrow">ONE LAST THING</p><h2>Bring a song<br />for the <em>ride.</em></h2><p>Add a track to the shared playlist.</p><a class="button button-coral" id="playlistLink" href="https://open.spotify.com/playlist/57vxywXsbQ9csNFeawMtIV">Add a song on Spotify</a></div>
       </section>
       <footer class="footer"><a class="wordmark" href="#top">HS<span> / </span>26</a><span>CAN’T WAIT TO CELEBRATE WITH YOU</span><a href="#top">BACK TO TOP</a></footer>
     </main>
