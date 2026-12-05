@@ -31,11 +31,3 @@ if (window.INVITE_CONFIG.playlistUrl) {
   playlistLink.classList.add("is-pending");
 }
 
-const endpoint = window.INVITE_CONFIG.submitEndpoint;
-if (endpoint && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)) {
-  const frame = document.createElement("iframe");
-  frame.title = "Birthday RSVP";
-  frame.src = endpoint;
-  frame.style.cssText = "width:100%;height:720px;border:0";
-  document.querySelector("#rsvp-panel").replaceChildren(frame);
-}
