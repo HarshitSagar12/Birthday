@@ -1,5 +1,5 @@
 function doGet() {
-  return HtmlService.createHtmlOutputFromFile('Form').setTitle('Birthday RSVP');
+  return HtmlService.createHtmlOutputFromFile('Form').setTitle('Birthday RSVP').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 function setup() {
   const p = PropertiesService.getScriptProperties();
