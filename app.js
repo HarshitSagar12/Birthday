@@ -1,7 +1,7 @@
 /* Add the shared Spotify playlist URL and a secure HTTPS form endpoint here. */
 window.INVITE_CONFIG = window.INVITE_CONFIG || {
   playlistUrl: "https://open.spotify.com/playlist/57vxywXsbQ9csNFeawMtIV?si=a82dc9117d4b44e5&pt=0807b1143961f35c9293ad4897a38ced",
-  submitEndpoint: ""
+  submitEndpoint: "https://script.google.com/macros/s/AKfycbyNDp5DHReFiIE1g04MA_8-BjU6SrgK4e162_n7AM5AvOOLLev58MUW1IUx0tT3XJOG/exec"
 };
 
 const revealItems = document.querySelectorAll(".reveal");
