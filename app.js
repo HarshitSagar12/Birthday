@@ -31,6 +31,6 @@ if (window.INVITE_CONFIG.playlistUrl) {
   playlistLink.classList.add("is-pending");
 }
 
-document.querySelector('#mail').addEventListener('click', function () {
-  this.href = 'mailto:mba26harshit@iimk.ac.in?subject=Birthday%20RSVP&body=' + encodeURIComponent('My RSVP: '+ '\nSpecial requests: ' + document.querySelector('#requests').value + '\nSong: ' + document.querySelector('#songSuggestion').value);
-});
+const rsvpUrl = ""; // Paste the Google Apps Script /exec URL here.
+const link = document.getElementById("rsvp-link");
+if (link && rsvpUrl) { link.href = rsvpUrl; link.hidden = false; link.previousElementSibling.hidden = true; }
