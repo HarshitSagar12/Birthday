@@ -43,5 +43,5 @@ function submitRsvp(form) {
   try { receipt = folder.createFile(ref+'.txt',note); }
   catch(e) { console.error('Receipt save failed: ' + e.message); if(file) file.setTrashed(true); throw Error('Google Drive could not save the RSVP. Please contact Harshit.'); }
   try { MailApp.sendEmail('mba26harshit@iimk.ac.in','Birthday RSVP: '+name,note); } catch(e) { console.warn('Notification unavailable; RSVP saved'); }
-  return 'Thanks! Your RSVP has been saved.';
+  return 'You just signed up for a banger party, see you there.';
 }
