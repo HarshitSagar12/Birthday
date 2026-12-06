@@ -62,7 +62,7 @@ function submitRsvp(form) {
   return 'You just signed up for a banger party, see you there.';
 }
 
-const RSVP_MAILBOX = 'mba26harshit@iimk.ac.in';
+const RSVP_MAILBOX = 'ezioauditorie29@gmail.com';
 
 function withListLock_(action) {
   const lock = LockService.getScriptLock();
