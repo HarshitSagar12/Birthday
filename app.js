@@ -31,3 +31,13 @@ if (window.INVITE_CONFIG.playlistUrl) {
   playlistLink.classList.add("is-pending");
 }
 
+
+const rsvpFrame = document.querySelector('#rsvp-panel iframe');
+window.addEventListener('message', event => {
+  if (!event.origin.endsWith('-script.googleusercontent.com') || event.data?.type !== 'birthday-rsvp-height') return;
+  let source = event.source;
+  while (source && source !== rsvpFrame.contentWindow && source !== source.parent) source = source.parent;
+  if (source !== rsvpFrame.contentWindow) return;
+  const height = event.data.height;
+  if (Number.isInteger(height) && height > 0 && height < 4000) rsvpFrame.style.height = (height + 8) + 'px';
+});
