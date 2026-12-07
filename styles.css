@@ -46,3 +46,8 @@
 @media (max-width: 560px) {
   .villa-gallery > .villa-photo-wide { grid-column: 1 / -1; }
 }
+
+@media (max-width:850px) {
+  .rsvp-section { row-gap:18px; }
+  .rsvp-note { margin-bottom:0; }
+}
