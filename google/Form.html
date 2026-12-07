@@ -1,1 +1,54 @@
-<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{background:#18231d;color:#f4f0e3;font:17px system-ui;max-width:36rem;margin:3rem auto;padding:1rem}label{display:block;margin:1rem 0}input:not([type=checkbox]),select,textarea,button{display:block;width:100%;box-sizing:border-box;padding:.8rem;margin-top:.4rem;font:inherit}button{background:#ffab90;border:0}</style><h1>Hope you're convinced! Do show up.</h1><form><label>Your name<input required name="guest" maxlength="100"></label><label>Coming on 12 December?<select name="attending"><option>Yes</option><option>Yes please</option><option>Haa zarur</option></select></label><label>Special requests<textarea name="requests" placeholder="Eg: RedBull" maxlength="2000"></textarea></label><label>Venue ID (PDF, up to 5 MB)<input name="document" type="file" accept=".pdf,application/pdf"></label><label><input name="consent" type="checkbox"> I agree to store my ID in Harshit’s private Google Drive for venue verification.</label><button>Send RSVP</button></form><p role="status"></p><script>const f=document.querySelector('form'),s=document.querySelector('[role=status]');f.onsubmit=e=>{e.preventDefault();const file=f.elements.document.files[0];if(file&&(file.size>5000000||!f.consent.checked)){s.textContent='Choose a PDF under 5 MB and confirm consent.';return}const b=f.querySelector('button');b.disabled=true;s.textContent='Sending…';google.script.run.withSuccessHandler(m=>{s.textContent=m;f.hidden=true}).withFailureHandler(error=>{const msg=String(error && error.message || '');const reasons=['Enter your name and attendance.','Choose a PDF under 5 MB and confirm consent.','The host needs to check access to the RSVP Drive folder.','Google Drive could not save the PDF. Please contact Harshit.','Google Drive could not save the RSVP. Please contact Harshit.'];s.textContent=reasons.find(reason=>msg.includes(reason))||'Google could not complete the submission. Please tell Harshit the time of this attempt so he can check the Apps Script execution.';b.disabled=false}).submitRsvp(f)}</script>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root { color-scheme:dark; background:#1a251f; color:#f3efe4; font:16px/1.45 Manrope,Arial,sans-serif }
+* { box-sizing:border-box }
+body { margin:0 }
+main { padding:5px 4px 12px }
+h1 { margin:0 0 22px; font:700 clamp(2.4rem,9vw,3.6rem)/.99 "Barlow Condensed","Arial Narrow",sans-serif; letter-spacing:-.025em }
+h1 span { display:block; color:#ffa48a }
+form { display:grid; gap:16px }
+[hidden] { display:none !important }
+.field { display:grid; gap:6px; font-weight:600 }
+input,select,textarea,button { font:inherit; max-width:100% }
+.control { width:100%; min-width:0; min-height:46px; padding:11px 12px; border:1px solid #758378; border-radius:5px; background:#25332a; color:#f3efe4 }
+textarea { min-height:76px; resize:vertical }
+::placeholder { color:#b0bbae }
+:focus-visible { outline:2px solid #ffa48a; outline-offset:2px }
+.hint { color:#c3cdc1; font-size:.85rem }
+.file { display:flex; position:relative; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-top:7px }
+.file input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer }
+.file:focus-within .choose { outline:2px solid #ffa48a; outline-offset:2px }
+.choose { display:inline-flex; align-items:center; min-height:44px; padding:8px 15px; border:1px solid #aab7a9; border-radius:5px; font-weight:600 }
+.filename { overflow-wrap:anywhere }
+.consent { display:flex; align-items:flex-start; gap:10px; min-height:44px; color:#d3dace; font-size:.91rem }
+.consent input { flex:none; width:20px; height:20px; margin:1px 0 0; accent-color:#fa795d }
+button { width:100%; min-height:48px; padding:12px 24px; border:0; border-radius:5px; font-weight:700; background:#fa795d; color:#101713; cursor:pointer }
+button:hover { background:#ffa48a }
+button:disabled { opacity:.7 }
+[role=status] { margin:14px 0 0 }
+[role=status]:empty { margin:0 }
+@media(min-width:420px) { button { width:auto; justify-self:start } }
+</style></head><body><main>
+<h1>Hope you're convinced! <span>Do show up.</span></h1>
+<form>
+<label class="field">Your name<input class="control" required name="guest" maxlength="100" autocomplete="name"></label>
+<label class="field">Coming on 12 December?<select class="control" name="attending"><option>Yes</option><option>Yes please</option><option>Haa zarur</option></select></label>
+<label class="field">Special requests<textarea class="control" name="requests" placeholder="Eg: RedBull" maxlength="2000"></textarea></label>
+<label>Venue ID <span class="hint">PDF · up to 5 MB</span><span class="file"><span class="choose">Choose PDF</span><span class="filename hint"></span><input name="document" type="file" accept=".pdf,application/pdf" aria-label="Choose venue ID PDF, up to 5 MB"></span></label>
+<label class="consent"><input name="consent" type="checkbox">I agree to store my ID in Harshit’s private Google Drive for venue verification.</label>
+<button type="submit">Send RSVP</button></form><p role="status"></p></main>
+<script>
+const f=document.querySelector('form'),s=document.querySelector('[role=status]');f.onsubmit=e=>{e.preventDefault();const file=f.elements.document.files[0];if(file&&(file.size>5000000||!f.consent.checked)){s.textContent='Choose a PDF under 5 MB and confirm consent.';return}const b=f.querySelector('button');b.disabled=true;s.textContent='Sending…';google.script.run.withSuccessHandler(m=>{s.textContent=m;f.hidden=true}).withFailureHandler(error=>{const msg=String(error && error.message || '');const reasons=['Naam toh batado yaar.','Consent is important.','Enter your name and attendance.','Choose a PDF under 5 MB and confirm consent.','The host needs to check access to the RSVP Drive folder.','Google Drive could not save the PDF. Please contact Harshit.','Google Drive could not save the RSVP. Please contact Harshit.'];s.textContent=reasons.find(reason=>msg.includes(reason))||'Google could not complete the submission. Please tell Harshit the time of this attempt so he can check the Apps Script execution.';b.disabled=false}).submitRsvp(f)}
+const upload = f.elements.document;
+upload.addEventListener('change', () => {
+  document.querySelector('.filename').textContent = upload.files[0]?.name || '';
+});
+const panel = document.querySelector('main');
+function reportHeight() {
+  window.top.postMessage({type:'birthday-rsvp-height',height:Math.ceil(panel.getBoundingClientRect().height)}, 'https://harshitsagar12.github.io');
+}
+if ('ResizeObserver' in window) new ResizeObserver(reportHeight).observe(panel);
+reportHeight();
+</script></body></html>
